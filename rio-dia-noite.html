@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rio de Janeiro — Dia e Noite</title>
+    <style>
+        :root {
+            /* paleta dia */
+            --dia-fundo: #FFDC8A;
+            --dia-hero: #FFE29A;
+            --dia-texto: #E85D3D;
+            --dia-cta: #FFF19E;
+            --dia-dica: #FFF3C4;
+
+            /* paleta noite */
+            --noite-fundo: #0D0F36;
+            --noite-hero: #05060f;
+            --noite-card: #1B2560;
+            --noite-texto: #EAF2FF;
+            --noite-accent: #69D2CD;
+            --noite-dica: #24306B;
+            --noite-dica-texto: #FFD37A;
+
+            --branco: #ffffff;
+            --preto: #000000;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: var(--dia-texto);
+            background: var(--dia-fundo);
+        }
+
+        h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(1.4em, 6vw, 2.2em);
+            text-align: center;
+            margin: 0 0 24px;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: right;
+            background-image: url(referencias/ChatGPT\ Image\ 25\ de\ jul.\ de\ 2026\,\ 11_04_04.png);
+        }
+
+        .hero-conteudo {
+            width: 100%;
+            padding: 28px 20px 40px;
+            color: var(--branco);
+            text-align: center;
+        }
+
+        .hero-conteudo h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(1.8em, 8vw, 3em);
+            margin: 0 0 10px;
+        }
+
+        .hero-conteudo p {
+            font-size: clamp(0.95em, 4vw, 1.1em);
+            line-height: 1.5;
+            max-width: 480px;
+            margin: 0 auto 22px;
+            color: var(--branco);
+        }
+
+        .botao-modo {
+            border: none;
+            border-radius: 30px;
+            padding: 14px 28px;
+            font-size: 0.95em;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+            background-color: var(--dia-cta);
+            color: var(--dia-texto);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .botao-modo:active {
+            transform: scale(0.96);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 18px;
+        }
+
+        section + section {
+            margin-top: 56px;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--branco);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(15, 39, 68, 0.12);
+        }
+
+        .card img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+            margin: 14px 16px 6px;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin: 0 16px 16px;
+        }
+
+        .lista-dicas {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .dica {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-radius: 16px;
+            padding: 16px 18px;
+        }
+
+        .dica .icone {
+            font-size: 1.6em;
+            flex-shrink: 0;
+        }
+
+        .dica span {
+            font-size: 0.9em;
+            line-height: 1.35;
+        }
+
+        @media (min-width: 640px) {
+            .grade {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lista-dicas {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .grade {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .modo-noite {
+            display: none;
+        }
+
+        body.tema-noite .modo-dia {
+            display: none;
+        }
+
+        body.tema-noite .modo-noite {
+            display: block;
+        }
+
+        .modo-dia h2 {
+            color: var(--dia-texto);
+        }
+
+        .modo-dia .hero {
+            background-color: var(--dia-hero);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+        }
+
+        .modo-dia .dica {
+            background: var(--dia-dica);
+        }
+
+        .modo-noite {
+            background: var(--noite-fundo);
+            color: var(--noite-texto);
+        }
+
+        .modo-noite h2 {
+            color: var(--branco);
+        }
+
+        .modo-noite .hero {
+           background-color: var(--noite-hero);
+           box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: right;
+            background-image: url(referencias/ChatGPT\ Image\ 25\ de\ jul.\ de\ 2026\,\ 11_01_24.png);
+           
+        }
+
+        .modo-noite .card {
+            background: var(--noite-card);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .modo-noite .card h3 {
+            color: var(--branco);
+        }
+
+        .modo-noite .card p {
+            color: var(--noite-texto);
+        }
+
+        .modo-noite .dica {
+            background: var(--noite-dica);
+            color: var(--noite-dica-texto);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modo-dia">
+        <header class="hero">
+            <div class="hero-conteudo">
+                <h1>Cidade Maravilhosa</h1>
+                <p>Entre o mar e a montanha, o Rio de Janeiro encanta com sua beleza, cultura e a alegria que só ele tem.</p>
+                <button type="button" class="botao-modo" data-ir-para="noite"> Ver o Rio à noite</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="atracoes">
+                <h2>Atrações imperdíveis</h2>
+                <div class="grade">
+                    <article class="card">
+                        <img src="referencias/copabacana.jpg" alt="" style="background-color: blue;">
+                        <h3>Praia de Copacabana</h3>
+                        <p>Uma das praias mais famosas do mundo, Copacabana encanta por sua extensa faixa de areia, o tradicional calçadão em ondas e a vista privilegiada para o mar. É um dos principais pontos turísticos e culturais do Rio de Janeiro.</p>
+                    </article>
+                    <article class="card">
+                        <img src="referencias/CristoRedentor.webp" alt="" style="background-color: blue;">
+                        <h3>Cristo Redentor</h3>
+                        <p>Localizado no alto do Morro do Corcovado, o Cristo Redentor é um dos maiores símbolos do Brasil e uma das Sete Maravilhas do Mundo Moderno. Com 38 metros de altura, oferece uma vista panorâmica inesquecível da cidade.</p>
+                    </article>
+                    <article class="card">
+                        <img src="referencias/davi-costa-cG2JQnPfmAw-unsplash.jpg" alt="" style="background-color: blue;">
+                        <h3>Pão de Açúcar</h3>
+                        <p>O Pão de Açúcar é um dos cartões-postais mais conhecidos do Rio. Seu famoso bondinho leva visitantes ao topo, de onde é possível apreciar paisagens espetaculares da Baía de Guanabara, praias e montanhas.</p>
+                    </article>
+                    <article class="card">
+                        <img src="referencias/Biblioteca.jpg" alt="" style="background-color: blue;">
+                        <h3>Biblioteca Nacional</h3>
+                        <p>Fundada em 1810, a Biblioteca Nacional é a maior biblioteca da América Latina e uma das mais importantes do mundo. Seu acervo reúne milhões de obras, preservando séculos da história, literatura e cultura brasileira.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dicas">
+                <h2>Cuidados para curtir o dia</h2>
+                <div class="lista-dicas">
+                    <div class="dica">
+                        <span class="icone">☀️</span>
+                        <span>Melhor época: Setembro a Março</span>
+                    </div>
+                    <div class="dica">
+                        <span class="icone">🧴</span>
+                        <span>Não esqueça: Protetor solar e hidratação</span>
+                    </div>
+                    <div class="dica">
+                        <span class="icone">🌅</span>
+                        <span>Dica local: Aproveite o pôr do sol no Arpoador</span>
+                    </div>
+                    <div class="dica">
+                        <span class="icone">🚕</span>
+                        <span>Locomoção: táxis, metrô, ônibus, bikes e apps</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modo-noite">
+        <header class="hero">
+            <div class="hero-conteudo">
+                <h1>Rio Nunca Dorme</h1>
+                <p>Sob as estrelas, o Rio ganha outro brilho: luzes na orla, o Cristo iluminado e a Lagoa refletindo a cidade.</p>
+                <button type="button" class="botao-modo" data-ir-para="dia"> Ver o Rio de dia</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="atracoes">
+                <h2>Atrações imperdíveis</h2>
+                <div class="grade">
+                    <article class="card">
+                        <img src="referencias/jazz.jpg" alt="Jazz" style="background-color: red;">
+                        <h3>Blue Note Rio de Janeiro</h3>
+                        <p>Inspirado no famoso clube de jazz de Nova York, o Blue Note Rio é um espaço dedicado à música, gastronomia e cultura. Com vista privilegiada para a Praia de Copacabana, recebe artistas nacionais e internacionais em um ambiente sofisticado.</p>
+                    </article>
+                    <article class="card">
+                        <img src="referencias/Giuseppe.webp" alt="" style="background-color: red;">
+                        <h3>Giuseppe Square</h3>
+                        <p>A Giuseppe Square é um espaço moderno que reúne gastronomia, lazer e convivência. Com ambiente agradável e arquitetura contemporânea, tornou-se um ponto de encontro para moradores e visitantes em busca de boa comida e entretenimento.</p>
+                    </article>
+                    <article class="card">
+                        <img src="referencias/Leblon.avif" alt="" style="background-color: red;">
+                        <h3>Shopping Leblon</h3>
+                        <p>Localizado em um dos bairros mais nobres da cidade, o Shopping Leblon oferece uma experiência sofisticada de compras, reunindo marcas nacionais e internacionais, restaurantes, cinema e uma vista privilegiada da Lagoa Rodrigo de Freitas.</p>
+                    </article>
+                    <article class="card">
+                       <img src="referencias/Theatro.jpg" alt="" style="background-color: red;">
+                        <h3>Theatro Municipal</h3>
+                        <p>Inaugurado em 1909, o Theatro Municipal do Rio de Janeiro é um dos mais importantes espaços culturais do Brasil. Sua arquitetura inspirada na Ópera de Paris e sua programação de óperas, balés e concertos fazem dele um dos grandes símbolos da cultura brasileira.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dicas">
+                <h2>Cuidados para curtir a noite</h2>
+                <div class="lista-dicas">
+                    <div class="dica">
+                        <span class="icone">🌙</span>
+                        <span>Aproveite a iluminação do Cristo Redentor e da Orla de Copacabana.</span>
+                    </div>
+                    <div class="dica">
+                        <span class="icone">🚖</span>
+                        <span>À noite, prefira apps de transporte a caminhar sozinho</span>
+                    </div>
+                    <div class="dica">
+                        <span class="icone">✨</span>
+                        <span>Caminhe pelo calçadão de Copacabana e aprecie a vista da cidade iluminada.</span>
+                    </div>
+                    <div class="dica">
+                        <span class="icone">🌡️</span>
+                        <span>Leve uma roupa leve; as noites cariocas costumam ser agradáveis.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll('.botao-modo').forEach((botao) => {
+            botao.addEventListener('click', () => {
+                document.body.classList.toggle('tema-noite');
+            });
+        });
+    </script>
+
+</body>
+</html>
